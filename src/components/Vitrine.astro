@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowUpRight, Images, CalendarDays, CarFront } from '@lucide/astro'
+import { veiculos } from '../data/veiculos'
+const { inicio = false } = Astro.props
+---
+
+<div class:list={['vitrine', { completa: !inicio }]}>
+  {veiculos.slice(0, inicio ? 3 : undefined).map((v) => (
+    <a class="carro" href={'/veiculos/' + v.id + '/'}>
+      <div class="foto">
+        <Image
+          src={v.fotos[0].src}
+          widths={[420, 640, 840]}
+          sizes="(min-width: 1000px) 390px, (min-width: 680px) 45vw, 91vw"
+          alt={v.fotos[0].alt}
+          format="webp"
+          quality={82}
+          loading={inicio ? 'lazy' : 'eager'}
+        />
+        <span>
+          <Images size={15} />
+          {v.fotos.length} fotos
+        </span>
+      </div>
+      <div class="ficha">
+        <div class="flex justify-between gap-2">
+          {inicio ? <h3>{v.nome}</h3> : <h2 class="modelo">{v.nome}</h2>}
+          <ArrowUpRight size={22} />
+        </div>
+        <p>{v.versao}</p>
+        <div class="spec">
+          <CalendarDays size={16} />
+          {v.ano}
+          <i></i>
+          <CarFront size={18} />
+          {v.tipo}
+        </div>
+      </div>
+    </a>
+  ))}
+</div>

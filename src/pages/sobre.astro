@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import Visita from '../components/Visita.astro'
+import { ArrowRight } from '@lucide/astro'
+---
+
+<Base
+  titulo="A Brandino"
+  descricao="Conheça a Brandino Motors, loja de veículos no Centro de Dourados, Mato Grosso do Sul."
+>
+  <section class="wrap bloco leitura">
+    <div class="label">Nossa loja</div>
+    <h1>A Brandino Motors</h1>
+    <p>
+      Estamos no Centro de Dourados, na Avenida Joaquim Teixeira Alves. Aqui você pode ver os carros de perto,
+      comparar versões e conversar com quem atende na loja.
+    </p>
+    <h2>O que você precisa no dia a dia?</h2>
+    <p>
+      Mais espaço para a família, um carro compacto para a cidade ou um veículo para trabalhar? Conte como
+      pretende usar o carro e quanto quer investir. A partir daí, mostramos as opções que fazem sentido para
+      você.
+    </p>
+    <p>
+      Se tiver um usado para trocar, traga o veículo para uma avaliação. Também podemos conversar sobre
+      entrada e parcelas antes de encaminhar uma proposta de financiamento.
+    </p>
+    <a class="btn" href="/estoque/">
+      Conhecer o estoque <ArrowRight size={19} />
+    </a>
+  </section>
+  <Visita />
+</Base>

@@ -1,0 +1,169 @@
+---
+import '../styles/site.css'
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+import { Menu, X, ArrowUpRight } from '@lucide/astro'
+import Marca from '../components/Marca.astro'
+import Whats from '../components/Whats.astro'
+import { loja, mapa, telefone, whats } from '../data/loja'
+import fachada from '../assets/fachada.png'
+interface Props {
+  titulo: string
+  descricao: string
+  foto?: ImageMetadata
+  erro?: boolean
+}
+const { titulo, descricao, foto = fachada, erro = false } = Astro.props
+const imagem = await getImage({ src: foto, width: 1200, format: 'jpg', quality: 82 })
+const rota = Astro.url.pathname
+const links = [
+  ['/', 'Início'],
+  ['/estoque/', 'Estoque'],
+  ['/sobre/', 'A Brandino'],
+  ['/contato/', 'Contato'],
+]
+const legais = [
+  ['/privacidade/', 'Política de privacidade'],
+  ['/exclusao-de-dados/', 'Exclusão de dados'],
+  ['/termos/', 'Termos de uso'],
+]
+const url = new URL(rota, Astro.site)
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoDealer',
+  name: loja.nome,
+  legalName: loja.razao,
+  taxID: loja.cnpj,
+  url: Astro.site,
+  telephone: '+' + loja.whatsapp,
+  email: loja.email,
+  image: new URL(imagem.src, Astro.site),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: loja.rua,
+    addressLocality: loja.cidade,
+    addressRegion: loja.estado,
+    postalCode: loja.cep,
+    addressCountry: 'BR',
+  },
+}
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <title>{titulo} | Brandino Motors</title>
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {erro ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:title" content={titulo + ' | Brandino Motors'} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={new URL(imagem.src, Astro.site)} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    {rota === '/' && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
+  </head>
+  <body>
+    <a href="#conteudo" class="pular">
+      Ir ao conteúdo
+    </a>
+    <header class="topo">
+      <div class="wrap flex items-center justify-between gap-3">
+        <Marca />
+        <nav id="links" aria-label="Principal">
+          {links.map(([href, label]) => (
+            <a href={href} aria-current={rota === href ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="flex items-center gap-3">
+          <a class="btn acao" href={whats()}>
+            <Whats /> WhatsApp
+          </a>
+          <button
+            class="menu"
+            type="button"
+            aria-label="Menu principal"
+            aria-controls="links"
+            aria-expanded="false"
+          >
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="rodape">
+          <div>
+            <Marca />
+            <p>
+              {loja.razao}
+              <br />
+              CNPJ {loja.cnpj}
+            </p>
+          </div>
+          <div>
+            <h2>Visite a loja</h2>
+            <a href={mapa}>
+              {loja.rua}
+              <br />
+              {loja.bairro} · {loja.cidade} – {loja.estado}
+              <br />
+              CEP {loja.cep}
+            </a>
+          </div>
+          <div>
+            <h2>Atendimento</h2>
+            <a href={whats()}>{telefone}</a>
+            <a href={'mailto:' + loja.email}>{loja.email}</a>
+            <a href={loja.instagram}>
+              Instagram <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <nav aria-label="Institucional">
+            <h2>Informações</h2>
+            {legais.map(([href, label]) => (
+              <a href={href}>{label}</a>
+            ))}
+          </nav>
+        </div>
+        <div class="fim">
+          © {new Date().getFullYear()} Brandino Motors <a href="#conteudo">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!
+      const topo = document.querySelector('header')!
+      function abrir(sim: boolean) {
+        menu.setAttribute('aria-expanded', String(sim))
+        topo.classList.toggle('aberto', sim)
+      }
+      menu.addEventListener('click', () => abrir(!topo.classList.contains('aberto')))
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && topo.classList.contains('aberto')) {
+          abrir(false)
+          menu.focus()
+        }
+      })
+      for (const evento of ['click', 'focusin'])
+        document.addEventListener(evento, (e) => {
+          if (!topo.contains(e.target as Node)) abrir(false)
+        })
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        if (location.hash === '#privacidade') location.replace('/privacidade/')
+        if (location.hash === '#exclusao') location.replace('/exclusao-de-dados/')
+      }
+    </script>
+  </body>
+</html>

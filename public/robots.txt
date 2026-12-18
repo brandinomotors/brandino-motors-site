@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brandinomotors.com.br/sitemap.xml

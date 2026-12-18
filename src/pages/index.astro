@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowRight, ArrowUpRight, MapPin, Handshake, CarFront, MessageCircle } from '@lucide/astro'
+import Base from '../layouts/Base.astro'
+import Vitrine from '../components/Vitrine.astro'
+import Visita from '../components/Visita.astro'
+import fachada from '../assets/fachada.png'
+import { mapa, whats } from '../data/loja'
+---
+
+<Base
+  titulo="Carros usados e seminovos em Dourados, MS"
+  descricao="Veja fotos dos veículos da Brandino Motors em Dourados, MS. Consulte a disponibilidade pelo WhatsApp ou visite nossa loja no Centro."
+>
+  <section class="hero">
+    <Image
+      src={fachada}
+      widths={[760, 1080, 1440, 1800, 2033]}
+      sizes="(max-width: 1100px) 160vw, 90vw"
+      alt="Loja da Brandino Motors em Dourados ao entardecer"
+      format="webp"
+      quality={86}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="wrap">
+      <div class="local">
+        <MapPin size={17} /> Dourados, MS
+      </div>
+      <h1>
+        Seu próximo
+        <br />
+        carro <em>está aqui.</em>
+      </h1>
+      <p>Escolha seu seminovo e fale direto com a equipe da Brandino Motors.</p>
+      <div class="acoes">
+        <a class="btn" href="/estoque/">
+          Ver estoque <ArrowRight size={20} />
+        </a>
+        <a class="btn contorno" href={mapa}>
+          Como chegar <ArrowUpRight size={19} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap bloco destaques" id="estoque">
+    <div class="cabeca">
+      <h2>
+        <span class="hidden min-[721px]:inline">Veículos em destaque</span>
+        <span class="min-[721px]:hidden">Destaques</span>
+      </h2>
+      <a href="/estoque/" class="link">
+        Ver todos <ArrowRight size={20} />
+      </a>
+    </div>
+    <Vitrine inicio />
+    <p class="nota">Consulte nossa equipe para confirmar valores e disponibilidade.</p>
+  </section>
+  <section class="servicos">
+    <div class="wrap bloco">
+      <div class="label">Atendimento</div>
+      <h2>Como podemos ajudar?</h2>
+      <div class="serv-grid">
+        {(
+          [
+            [
+              CarFront,
+              'Encontre seu carro',
+              'Conte o que procura e quanto quer investir. Nossa equipe ajuda a comparar os modelos.',
+              'Quero ajuda para escolher meu próximo carro.',
+            ],
+            [
+              Handshake,
+              'Avalie seu usado',
+              'Pensa em dar seu carro na troca? Envie o modelo, o ano e a quilometragem para começar.',
+              'Quero avaliar meu usado para uma troca.',
+            ],
+            [
+              MessageCircle,
+              'Converse sobre financiamento',
+              'Informe a entrada e a parcela que cabem no seu orçamento para consultar as opções.',
+              'Quero conversar sobre financiamento.',
+            ],
+          ] as const
+        ).map(([Icone, titulo, texto, mensagem]) => (
+          <a href={whats('Olá, Brandino Motors! ' + mensagem)}>
+            <Icone size={29} stroke-width={1.8} />
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+            <span>
+              Falar no WhatsApp <ArrowUpRight size={17} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Visita />
+</Base>

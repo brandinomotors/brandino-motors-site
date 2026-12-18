@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro'
+import { Mail, MapPin, ArrowUpRight, AtSign } from '@lucide/astro'
+import Whats from '../components/Whats.astro'
+import { loja, whats, telefone, endereco, mapa } from '../data/loja'
+---
+
+<Base
+  titulo="Contato e localização"
+  descricao={
+    'Fale com a Brandino Motors pelo WhatsApp ' + telefone + ' ou visite a loja na ' + endereco + '.'
+  }
+>
+  <section class="wrap bloco">
+    <div class="label">Dourados • MS</div>
+    <h1>Fale com a Brandino</h1>
+    <p class="intro">Confirme se o veículo está na loja, peça mais fotos ou combine uma visita.</p>
+    <div class="canais">
+      <a href={whats()}>
+        <Whats size={26} />
+        <div>
+          <h2>WhatsApp</h2>
+          <p>{telefone}</p>
+        </div>
+        <ArrowUpRight />
+      </a>
+      <a href={mapa}>
+        <MapPin />
+        <div>
+          <h2>Como chegar</h2>
+          <p>{endereco}</p>
+        </div>
+        <ArrowUpRight />
+      </a>
+      <a href={'mailto:' + loja.email}>
+        <Mail />
+        <div>
+          <h2>E-mail</h2>
+          <p>{loja.email}</p>
+        </div>
+        <ArrowUpRight />
+      </a>
+      <a href={loja.instagram}>
+        <AtSign />
+        <div>
+          <h2>Instagram</h2>
+          <p>@brandinomotorsms</p>
+        </div>
+        <ArrowUpRight />
+      </a>
+    </div>
+  </section>
+</Base>

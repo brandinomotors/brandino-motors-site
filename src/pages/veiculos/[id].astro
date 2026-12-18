@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowLeft, ChevronLeft, ChevronRight, CalendarDays, CarFront, MapPin } from '@lucide/astro'
+import Base from '../../layouts/Base.astro'
+import Whats from '../../components/Whats.astro'
+import { veiculos, interesse } from '../../data/veiculos'
+import { whats, mapa } from '../../data/loja'
+export function getStaticPaths() {
+  return veiculos.map((v) => ({ params: { id: v.id }, props: { v } }))
+}
+const { v } = Astro.props
+---
+
+<Base
+  titulo={v.nome + ' ' + v.versao + ' ' + v.ano}
+  descricao={
+    'Veja as fotos do ' +
+    v.nome +
+    ' e consulte a Brandino Motors em Dourados para saber o valor e a disponibilidade.'
+  }
+  foto={v.fotos[0].src}
+>
+  <section class="wrap bloco detalhe">
+    <a class="link" href="/estoque/">
+      <ArrowLeft size={18} /> Voltar ao estoque
+    </a>
+    <div class="det-grid">
+      <div class="galeria" role="region" aria-label={'Galeria de ' + v.nome}>
+        <div class="trilho" tabindex="0" aria-label="Fotos do veículo. Use as setas para navegar.">
+          {v.fotos.map(({ src, alt }, i) => (
+            <Image
+              src={src}
+              alt={alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              widths={[540, 840, 1200]}
+              sizes="(min-width: 900px) 55vw, 94vw"
+              format="webp"
+              quality={84}
+            />
+          ))}
+        </div>
+        <button class="anterior" aria-label="Foto anterior">
+          <ChevronLeft />
+        </button>
+        <button class="proxima" aria-label="Próxima foto">
+          <ChevronRight />
+        </button>
+        <span aria-live="polite" class="contador">
+          1 / {v.fotos.length}
+        </span>
+      </div>
+      <div class="infos">
+        <div class="label">Brandino Motors</div>
+        <h1>{v.nome}</h1>
+        <p>{v.versao}</p>
+        <div class="spec">
+          <CalendarDays size={18} />
+          {v.ano}
+          <i></i>
+          <CarFront size={20} />
+          {v.tipo}
+        </div>
+        <p class="texto">Consulte o valor e a disponibilidade deste veículo antes de agendar sua visita.</p>
+        <a href={whats(interesse(v))} class="btn">
+          <Whats /> Tenho interesse
+        </a>
+        <a href={mapa} class="link">
+          <MapPin size={17} /> Ver localização da loja
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const lista = document.querySelector<HTMLElement>('.trilho')!
+  const total = lista.children.length
+  const indicador = document.querySelector('.contador')!
+  const atual = () => Math.round(lista.scrollLeft / lista.clientWidth)
+  const mostrar = (n: number) => lista.scrollTo({ left: ((n + total) % total) * lista.clientWidth })
+  document.querySelector('.anterior')!.addEventListener('click', () => mostrar(atual() - 1))
+  document.querySelector('.proxima')!.addEventListener('click', () => mostrar(atual() + 1))
+  lista.addEventListener('scroll', () => (indicador.textContent = atual() + 1 + ' / ' + total))
+  lista.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    mostrar(atual() + (e.key === 'ArrowLeft' ? -1 : 1))
+  })
+</script>

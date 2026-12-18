@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro'
+import { loja, endereco } from '../data/loja'
+interface Props {
+  titulo: string
+  descricao: string
+}
+---
+
+<Base {...Astro.props}>
+  <article class="wrap bloco leitura">
+    <div class="label">Brandino Motors</div>
+    <h1>{Astro.props.titulo}</h1>
+    <p class="data">Atualizado em 18 de dezembro de 2026</p>
+    <slot />
+    <aside>
+      <strong>{loja.razao}</strong>
+      <br />
+      CNPJ {loja.cnpj}
+      <br />
+      {endereco}
+      <br />
+      <a href={'mailto:' + loja.email}>{loja.email}</a>
+    </aside>
+  </article>
+</Base>

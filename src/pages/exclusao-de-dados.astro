@@ -1,0 +1,62 @@
+---
+import Informacao from '../layouts/Informacao.astro'
+import { loja, excluir, whats, telefone } from '../data/loja'
+import { Mail } from '@lucide/astro'
+import Whats from '../components/Whats.astro'
+const pedido = whats(
+  'Olá, Brandino Motors. Solicito a exclusão dos meus dados pessoais. O canal que usei foi ',
+)
+---
+
+<Informacao
+  titulo="Exclusão de dados"
+  descricao="Como solicitar à Brandino Motors a exclusão dos dados de atendimento, incluindo WhatsApp, Instagram, Facebook Messenger e Clara."
+>
+  <p>
+    Você pode solicitar gratuitamente a exclusão dos dados pessoais que a Brandino Motors recebeu pelo site ou
+    durante o atendimento, inclusive pelo WhatsApp, Instagram, Facebook Messenger e pela assistente Clara.
+  </p>
+  <h2>Como fazer o pedido</h2>
+  <ol>
+    <li>
+      Envie um e-mail para <a href={excluir}>{loja.email}</a> com o assunto <strong>Exclusão de dados</strong>{' '}
+      ou escreva pelo <a href={pedido}>WhatsApp {telefone}</a>.
+    </li>
+    <li>
+      Informe em qual canal falou conosco e o telefone ou perfil usado naquela conversa. Se possível, faça o
+      pedido pelo mesmo contato.
+    </li>
+    <li>
+      Indique se deseja apagar uma conversa específica ou todos os dados de atendimento vinculados a você. Não
+      envie senhas, códigos ou documentos no primeiro contato.
+    </li>
+  </ol>
+  <div class="acoes">
+    <a class="btn" href={excluir}>
+      <Mail size={19} /> Pedir por e-mail
+    </a>
+    <a class="btn" href={pedido}>
+      <Whats /> Pedir pelo WhatsApp
+    </a>
+  </div>
+  <p>Os botões abrem uma mensagem para você revisar e enviar. A exclusão não acontece ao clicar.</p>
+  <h2>O que acontece depois?</h2>
+  <p>
+    A equipe poderá confirmar sua identidade para evitar que outra pessoa apague suas informações. Depois,
+    verificará os registros associados ao contato indicado, como cadastro, preferências de veículos e
+    histórico de mensagens nos sistemas da loja.
+  </p>
+  <p>
+    Você poderá acompanhar a solicitação respondendo à mesma conversa ou e-mail. Informaremos o resultado pelo
+    canal do pedido e explicaremos se algum registro precisar ser mantido por obrigação legal ou outra
+    hipótese permitida.
+  </p>
+  <h2>O pedido exclui minha conta nas redes sociais?</h2>
+  <p>
+    Não. O pedido se aplica aos dados sob responsabilidade da Brandino Motors. Para administrar sua conta ou
+    dados mantidos pela própria plataforma, use as configurações do serviço correspondente.
+  </p>
+  <p>
+    Consulte também a <a href="/privacidade/">Política de privacidade</a>.
+  </p>
+</Informacao>

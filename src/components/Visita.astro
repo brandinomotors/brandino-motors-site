@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets'
+import { Navigation, ArrowRight } from '@lucide/astro'
+import { loja, mapa } from '../data/loja'
+import fachada from '../assets/fachada.png'
+---
+
+<section class="convite">
+  <div class="wrap">
+    <Image
+      src={fachada}
+      alt="Fachada da Brandino Motors na Avenida Joaquim Teixeira Alves"
+      widths={[600, 1000, 1400]}
+      sizes="(min-width: 850px) 50vw, 100vw"
+      format="webp"
+    />
+    <div>
+      <div class="label">Dourados • MS</div>
+      <h2>
+        Venha conhecer
+        <br />a Brandino Motors.
+      </h2>
+      <p>
+        {loja.rua}
+        <br />
+        {loja.bairro}, {loja.cidade} – {loja.estado}
+      </p>
+      <div class="acoes">
+        <a href={mapa} class="btn">
+          <Navigation size={18} /> Como chegar
+        </a>
+        <a class="link" href="/contato/">
+          Contato <ArrowRight size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
