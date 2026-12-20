@@ -1,13 +1,13 @@
 # Brandino Motors • Site institucional
 
-Versão 1.0 para [brandinomotors.com.br](https://brandinomotors.com.br/). O endereço é o destino planejado. A publicação e a configuração do domínio são etapas separadas.
+Site oficial da [Brandino Motors](https://www.brandinomotors.com.br/). O projeto `brandino-motors` da Netlify acompanha a branch `main` de [brandinomotors/brandino-motors-site](https://github.com/brandinomotors/brandino-motors-site).
 
 ## Para colocar no ar
 
 1. Use **somente o conteúdo desta pasta** como raiz do repositório no GitHub. A pasta geral da Brandino contém documentos e dados privados. Não a envie.
 2. Na raiz do GitHub devem aparecer `package.json`, `package-lock.json`, `astro.config.mjs`, `netlify.toml`, `src`, `public`, `scripts` e `docs`. Inclua também os arquivos de configuração, inclusive os iniciados por ponto. Se recebeu um ZIP, extraia antes.
-3. Importe o repositório no Netlify. O arquivo `netlify.toml` define Node 24, comando `npm run build` e saída `dist`.
-4. Abra a prévia do Netlify, confira os contatos e os veículos e só depois vincule o domínio.
+3. Revise as diferenças em uma branch de atualização. O arquivo `netlify.toml` define Node 24, comando `npm run build` e saída `dist`.
+4. Confira os contatos, os veículos e as páginas institucionais antes de integrar em `main`. A publicação pode começar automaticamente.
 5. Use o [guia de publicação e DNS](docs/PUBLICACAO.md) e a [lista para a Meta](docs/META.md). O [manual de manutenção](docs/MANUTENCAO.md) mostra como trocar fotos e dados.
 
 ## O que está incluído

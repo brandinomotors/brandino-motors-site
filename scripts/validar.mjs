@@ -18,9 +18,25 @@ for (const arq of paginas) {
     recursos++
   }
   if (arq !== '404.html') {
-    const url = 'https://brandinomotors.com.br/' + arq.replaceAll('\\', '/').replace(/index\.html$/, '')
+    const url = 'https://www.brandinomotors.com.br/' + arq.replaceAll('\\', '/').replace(/index\.html$/, '')
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), arq)
+    assert.ok(html.includes('property="og:image" content="https://www.brandinomotors.com.br/'), arq)
     assert.ok(html.includes('href="' + url + '"'), 'Conferir URL canônica de ' + arq)
     assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'Sem URL em sitemap.xml para ' + arq)
+  }
+}
+for (const rota of rotas) {
+  const html = readFileSync(join(pasta, rota, 'index.html'), 'utf8')
+  for (const dado of ['67.744.843/0001-73', 'Av. Joaquim Teixeira Alves, 2320', '79801-016', '(67) 99985-8546', 'brandinomotors@outlook.com']) {
+    assert.ok(html.includes(dado), rota + ' sem ' + dado)
+  }
+  if (rota !== '/termos/') {
+    const texto = html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ')
+    assert.ok(texto.includes('e apresente uma petição à ANPD'), rota)
+    assert.ok(!/instagram/i.test(html), rota)
+    for (const termo of ['15 dias', 'ANPD', 'dados bancários', 'Clara']) {
+      assert.ok(html.replace(/\s+/g, ' ').includes(termo), rota + ' sem ' + termo)
+    }
   }
 }
 const exclusao = readFileSync(join(pasta, 'exclusao-de-dados/index.html'), 'utf8')

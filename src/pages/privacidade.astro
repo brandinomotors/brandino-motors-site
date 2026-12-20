@@ -1,5 +1,6 @@
 ---
 import Informacao from '../layouts/Informacao.astro'
+import PrazosPrivacidade from '../components/PrazosPrivacidade.astro'
 import { loja, privacidade, whats, telefone } from '../data/loja'
 ---
 
@@ -8,64 +9,65 @@ import { loja, privacidade, whats, telefone } from '../data/loja'
   descricao="Entenda como a Brandino Motors utiliza informações no site e no atendimento e saiba como consultar, corrigir ou excluir seus dados pessoais."
 >
   <p>
-    A {loja.razao}, CNPJ {loja.cnpj}, é responsável pelo uso dos dados pessoais que recebe neste site e nos
-    seus canais de atendimento, incluindo WhatsApp, Instagram e Facebook Messenger.
+    A {loja.razao}, CNPJ {loja.cnpj}, é responsável pelos dados pessoais recebidos neste site e no
+    atendimento da própria loja pelo Facebook Messenger e WhatsApp.
   </p>
   <h2>Quando você visita o site</h2>
   <p>
-    Você pode consultar os veículos sem cadastro. O site não instala o Pixel da Meta nem usa cookies de
-    publicidade. Para entregar as páginas e prevenir abusos, a hospedagem pode processar registros técnicos
-    como endereço IP, navegador, página acessada e horário.
+    Você pode consultar o estoque sem cadastro. Para exibir e proteger o site, a hospedagem pode
+    registrar seu endereço IP, navegador, página acessada e horário.
   </p>
   <p>
-    Ao abrir um link para o WhatsApp, o Instagram ou o Google Maps, você passa a usar um serviço externo,
-    sujeito às práticas de privacidade desse serviço. Uma mensagem sugerida pelo site só é enviada se você
-    confirmar o envio.
+    Ao abrir links para redes sociais ou o Google Maps, valem também as políticas desses serviços.
   </p>
   <h2>Quando você fala com a loja</h2>
   <p>
-    Podemos receber nome ou identificação do perfil, telefone, e-mail, mensagens, áudios, imagens e
-    informações que você decidir nos enviar. Isso inclui veículos de interesse, dados de um usado para troca,
-    preferências de pagamento e horários de visita.
+    Podemos receber seu nome, identificador de perfil, mensagens, áudios, imagens e dados de contato.
+    No Messenger, o PSID é o identificador que distingue seu perfil nas conversas com a nossa Página.
+    No WhatsApp, podemos receber o número usado na conversa. Nos demais canais, recebemos seu telefone
+    se você o informar.
   </p>
   <p>
-    Usamos essas informações para responder às suas perguntas, consultar o estoque, preparar propostas,
-    organizar visitas e acompanhar o atendimento. Dependendo do pedido, o tratamento se baseia em providências
-    solicitadas antes de um contrato, na execução do contrato, no cumprimento de obrigações legais ou no seu
-    consentimento, quando necessário.
+    Usamos esses dados para responder a dúvidas, preparar propostas, confirmar visitas e dar o retorno
+    solicitado. Se você veio de um anúncio, podemos usar o identificador dele para localizar o veículo
+    de interesse. Este atendimento não coleta dados de formulários do Meta Lead Ads.
+  </p>
+  <p>
+    Conforme o caso, tratamos os dados para atender a um pedido anterior à contratação, executar
+    um contrato, cumprir uma obrigação legal ou com seu consentimento.
   </p>
   <h2>Atendimento digital e prestadores de serviço</h2>
   <p>
     A Clara, assistente virtual da Brandino, pode usar inteligência artificial para interpretar mensagens e
-    ajudar na resposta. Você pode pedir atendimento humano no próprio canal. Evite enviar senhas, códigos de
-    acesso, documentos ou dados bancários em uma conversa inicial.
+    ajudar na resposta. Você pode pedir atendimento humano no próprio canal.
   </p>
   <p>
-    Conforme o canal, dados podem ser processados por fornecedores de hospedagem, comunicação, armazenamento e
-    inteligência artificial, como Netlify, Meta, Supabase e Google. Parte do processamento pode ocorrer fora
-    do Brasil. Se você pedir uma proposta de financiamento, explicaremos quais dados serão necessários e a
-    quem serão encaminhados antes do envio.
+    Evite enviar senhas, códigos de acesso, documentos ou dados bancários em uma conversa inicial.
+  </p>
+  <p>
+    Não vendemos dados pessoais nem os compartilhamos para publicidade de terceiros. Para prestar o
+    atendimento, usamos serviços da Meta, Netlify, Supabase, Google e Microsoft (Outlook). Parte do
+    processamento pode ocorrer fora do Brasil. Se solicitar financiamento, você será informado sobre
+    os dados necessários e quem os receberá antes do envio.
   </p>
   <h2>Por quanto tempo guardamos os dados?</h2>
   <p>
-    O prazo depende da finalidade. Mantemos dados de atendimento enquanto necessários para acompanhar a
-    solicitação e a negociação. Registros de contratos, transações e obrigações fiscais podem precisar ser
-    conservados por mais tempo, assim como informações necessárias ao exercício de direitos.
+    Guardamos os dados enquanto houver negociação, proposta, visita ou retorno em aberto.
+    Depois, só os mantemos quando houver justificativa legal, como cumprir obrigações fiscais ou
+    defender direitos. Os prazos de registros técnicos e cópias de segurança variam conforme o serviço.
   </p>
   <h2>Como exercer seus direitos</h2>
   <p>
     Você pode pedir confirmação de tratamento, acesso, correção, informações sobre compartilhamento ou
     revogação de consentimento. Também pode solicitar a eliminação, o bloqueio ou a anonimização de dados,
     conforme a{' '}
-    <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">
-      Lei Geral de Proteção de Dados
-    </a>
-    .
+    <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei Geral de Proteção de Dados</a>.
   </p>
   <p>
-    Escreva para <a href={privacidade}>{loja.email}</a> ou fale pelo{' '}
+    Nosso canal de privacidade é <a href={privacidade}>{loja.email}</a>. Também recebemos pedidos pelo{' '}
     <a href={whats('Gostaria de fazer uma solicitação sobre meus dados pessoais.')}>WhatsApp {telefone}</a>.
     Para pedir a exclusão dos dados do atendimento, inclusive dos canais da Meta, siga as{' '}
     <a href="/exclusao-de-dados/">instruções para exclusão de dados</a>.
   </p>
+  <PrazosPrivacidade />
 </Informacao>

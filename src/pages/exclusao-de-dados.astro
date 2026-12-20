@@ -1,5 +1,6 @@
 ---
 import Informacao from '../layouts/Informacao.astro'
+import PrazosPrivacidade from '../components/PrazosPrivacidade.astro'
 import { loja, excluir, whats, telefone } from '../data/loja'
 import { Mail } from '@lucide/astro'
 import Whats from '../components/Whats.astro'
@@ -10,11 +11,12 @@ const pedido = whats(
 
 <Informacao
   titulo="Exclusão de dados"
-  descricao="Como solicitar à Brandino Motors a exclusão dos dados de atendimento, incluindo WhatsApp, Instagram, Facebook Messenger e Clara."
+  descricao="Peça a exclusão de dados do site e de conversas no WhatsApp ou Facebook Messenger, inclusive quando a assistente virtual Clara participou."
 >
   <p>
-    Você pode solicitar gratuitamente a exclusão dos dados pessoais que a Brandino Motors recebeu pelo site ou
-    durante o atendimento, inclusive pelo WhatsApp, Instagram, Facebook Messenger e pela assistente Clara.
+    Você pode navegar sem cadastro e pedir gratuitamente a exclusão de dados pessoais sob responsabilidade
+    da Brandino Motors. Isso inclui registros técnicos identificáveis do site e conversas no WhatsApp
+    ou Facebook Messenger, inclusive quando a assistente virtual Clara participou.
   </p>
   <h2>Como fazer o pedido</h2>
   <ol>
@@ -23,12 +25,12 @@ const pedido = whats(
       ou escreva pelo <a href={pedido}>WhatsApp {telefone}</a>.
     </li>
     <li>
-      Informe em qual canal falou conosco e o telefone ou perfil usado naquela conversa. Se possível, faça o
-      pedido pelo mesmo contato.
+      Para uma conversa, informe o canal e o telefone ou perfil usado. Se possível, escreva pelo mesmo
+      contato. Para uma visita ao site, indique a página, a data e o horário aproximado do acesso.
     </li>
     <li>
-      Indique se deseja apagar uma conversa específica ou todos os dados de atendimento vinculados a você. Não
-      envie senhas, códigos ou documentos no primeiro contato.
+      Indique quais dados deseja excluir. Não envie senhas, códigos de acesso, documentos ou dados
+      bancários no primeiro contato.
     </li>
   </ol>
   <div class="acoes">
@@ -42,20 +44,28 @@ const pedido = whats(
   <p>Os botões abrem uma mensagem para você revisar e enviar. A exclusão não acontece ao clicar.</p>
   <h2>O que acontece depois?</h2>
   <p>
-    A equipe poderá confirmar sua identidade para evitar que outra pessoa apague suas informações. Depois,
-    verificará os registros associados ao contato indicado, como cadastro, preferências de veículos e
-    histórico de mensagens nos sistemas da loja.
+    Para proteger seus dados, a equipe pode confirmar o pedido pelo telefone ou perfil usado na conversa.
+    Se você perdeu o acesso, avise a equipe para avaliar outra forma de confirmação.
   </p>
   <p>
-    Você poderá acompanhar a solicitação respondendo à mesma conversa ou e-mail. Informaremos o resultado pelo
-    canal do pedido e explicaremos se algum registro precisar ser mantido por obrigação legal ou outra
-    hipótese permitida.
+    Verificaremos quais registros conseguimos associar a você, como nome, telefone, identificador de perfil (PSID no Messenger),
+    conversas, anexos, preferências de veículos e registros de acesso.
   </p>
-  <h2>O pedido exclui minha conta nas redes sociais?</h2>
   <p>
-    Não. O pedido se aplica aos dados sob responsabilidade da Brandino Motors. Para administrar sua conta ou
-    dados mantidos pela própria plataforma, use as configurações do serviço correspondente.
+    Excluiremos os dados solicitados que puderem ser eliminados. A exclusão definitiva é irreversível.
   </p>
+  <p>
+    O pedido abrange também os dados tratados por fornecedores em nome da loja. Quando necessário,
+    comunicaremos a solicitação a eles. Você também pode pedir bloqueio ou anonimização, conforme o caso.
+  </p>
+  <h2>Minha conta no Facebook ou WhatsApp será excluída?</h2>
+  <p>
+    Não. A exclusão se limita aos dados sob responsabilidade da Brandino Motors. Sua conta no Facebook
+    ou WhatsApp e as cópias que você mantém no aparelho ou na conta permanecem intactas.
+    Para administrar dados que WhatsApp, Facebook e Google Maps mantêm para fins próprios,
+    use as configurações de cada serviço.
+  </p>
+  <PrazosPrivacidade />
   <p>
     Consulte também a <a href="/privacidade/">Política de privacidade</a>.
   </p>

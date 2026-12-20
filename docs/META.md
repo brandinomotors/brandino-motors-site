@@ -1,15 +1,15 @@
 # Conferência para a Meta
 
-O projeto usa o domínio principal sem www. Estes são os endereços planejados. Preencha os campos do aplicativo depois de confirmar a publicação com HTTPS.
+O projeto usa o domínio principal com www. Confira os endereços abaixo em HTTPS após a publicação.
 
 | Campo ou finalidade | Valor |
 | --- | --- |
-| Site | https://brandinomotors.com.br/ |
+| Site | https://www.brandinomotors.com.br/ |
 | Domínio do aplicativo, quando solicitado | `brandinomotors.com.br` |
-| Política de privacidade | https://brandinomotors.com.br/privacidade/ |
-| Instruções para exclusão de dados | https://brandinomotors.com.br/exclusao-de-dados/ |
-| Termos de uso | https://brandinomotors.com.br/termos/ |
-| Contato | https://brandinomotors.com.br/contato/ |
+| Política de privacidade | https://www.brandinomotors.com.br/privacidade/ |
+| Instruções para exclusão de dados | https://www.brandinomotors.com.br/exclusao-de-dados/ |
+| Termos de uso | https://www.brandinomotors.com.br/termos/ |
+| Contato | https://www.brandinomotors.com.br/contato/ |
 
 ## Antes de enviar
 
@@ -25,6 +25,6 @@ O projeto usa o domínio principal sem www. Estes são os endereços planejados.
 
 No campo de exclusão, quando houver a escolha, use **URL de instruções para exclusão de dados**. A página explica como fazer a solicitação e abre um e-mail ou WhatsApp. Ela não atende requisições de callback. Se o produto exigir um callback automático, implemente e teste o endpoint no servidor antes de cadastrar sua URL.
 
-Organize a rotina interna para receber o pedido, conferir a identidade com o mínimo de dados, localizar os registros da loja e avaliar o que pode ser apagado. Inclua os sistemas de atendimento e prestadores envolvidos. Registre o desfecho e responda pelo canal de origem. O prazo de sete dias úteis que aparecia na versão anterior não foi republicado sem confirmação operacional. Observe os prazos aplicáveis ao tipo de solicitação.
+Organize a rotina interna para receber o pedido, conferir a identidade com o mínimo de dados, localizar os registros da loja e avaliar o que pode ser apagado. Inclua os sistemas de atendimento e prestadores envolvidos. A loja se compromete a informar o resultado pelo canal de origem em até 15 dias a partir do pedido. Se a exclusão não puder ser imediata, explique o motivo, o prazo previsto e os registros que precisam ser mantidos.
 
 A publicação destas páginas não garante aprovação da Meta. Consulte [configurações básicas](https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings), [exclusão de dados](https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/data-deletion-callback) e a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).

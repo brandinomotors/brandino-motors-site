@@ -126,9 +126,9 @@ const dados = {
             <h2>Atendimento</h2>
             <a href={whats()}>{telefone}</a>
             <a href={'mailto:' + loja.email}>{loja.email}</a>
-            <a href={loja.instagram}>
-              Instagram <ArrowUpRight size={15} />
-            </a>
+            {!['/privacidade/', '/exclusao-de-dados/'].includes(rota) && (
+              <a href={loja.instagram}>Instagram <ArrowUpRight size={15} /></a>
+            )}
           </div>
           <nav aria-label="Institucional">
             <h2>Informações</h2>
