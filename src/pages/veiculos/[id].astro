@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets'
-import { ArrowLeft, ChevronLeft, ChevronRight, CalendarDays, CarFront, MapPin } from '@lucide/astro'
+import { ArrowLeft, ChevronLeft, ChevronRight, CalendarDays, Palette, MapPin, Check, CarFront } from '@lucide/astro'
+import Ampliar from '../../components/Ampliar.astro'
 import Base from '../../layouts/Base.astro'
 import Whats from '../../components/Whats.astro'
 import { veiculos, interesse } from '../../data/veiculos'
@@ -8,81 +8,56 @@ import { whats, mapa } from '../../data/loja'
 export function getStaticPaths() {
   return veiculos.map((v) => ({ params: { id: v.id }, props: { v } }))
 }
-const { v } = Astro.props
+const {v}=Astro.props
 ---
-
-<Base
-  titulo={v.nome + ' ' + v.versao + ' ' + v.ano}
-  descricao={
-    'Veja as fotos do ' +
-    v.nome +
-    ' e consulte a Brandino Motors em Dourados para saber o valor e a disponibilidade.'
-  }
-  foto={v.fotos[0].src}
->
-  <section class="wrap bloco detalhe">
-    <a class="link" href="/estoque/">
-      <ArrowLeft size={18} /> Voltar ao estoque
-    </a>
-    <div class="det-grid">
-      <div class="galeria" role="region" aria-label={'Galeria de ' + v.nome}>
-        <div class="trilho" tabindex="0" aria-label="Fotos do veículo. Use as setas para navegar.">
-          {v.fotos.map(({ src, alt }, i) => (
-            <Image
-              src={src}
-              alt={alt}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              widths={[540, 840, 1200]}
-              sizes="(min-width: 900px) 55vw, 94vw"
-              format="webp"
-              quality={84}
-            />
-          ))}
-        </div>
-        <button class="anterior" aria-label="Foto anterior">
-          <ChevronLeft />
-        </button>
-        <button class="proxima" aria-label="Próxima foto">
-          <ChevronRight />
-        </button>
-        <span aria-live="polite" class="contador">
-          1 / {v.fotos.length}
-        </span>
-      </div>
-      <div class="infos">
-        <div class="label">Brandino Motors</div>
-        <h1>{v.nome}</h1>
-        <p>{v.versao}</p>
-        <div class="spec">
-          <CalendarDays size={18} />
-          {v.ano}
-          <i></i>
-          <CarFront size={20} />
-          {v.tipo}
-        </div>
-        <p class="texto">Consulte o valor e a disponibilidade deste veículo antes de agendar sua visita.</p>
-        <a href={whats(interesse(v))} class="btn">
-          <Whats /> Tenho interesse
-        </a>
-        <a href={mapa} class="link">
-          <MapPin size={17} /> Ver localização da loja
-        </a>
-      </div>
-    </div>
-  </section>
-</Base>
+<Base titulo={[v.nome,v.versao,v.ano].join(' ')} descricao={v.nome+' '+v.versao+' em Dourados por '+v.valor+'. Confira os equipamentos e consulte a disponibilidade.'}>
+<section class="wrap bloco detalhe">
+<a class="link" href="/estoque/"><ArrowLeft size={18}/>Voltar ao estoque</a>
+<div class="det-grid">
+{v.fotos.length>0?<div class="album">
+<div class="galeria" role="region" aria-label={'Fotos do '+v.nome}>
+<div class="trilho" tabindex="0" aria-label="Use as setas para navegar">
+{v.fotos.map(({src,alt},i)=><a class="ampliar" href={src} aria-label={'Ampliar '+alt} style={{'--fundo':'url('+src+')'}}><img src={src} alt={alt} loading={i?'lazy':'eager'}/></a>)}
+</div><button class="anterior" aria-label="Foto anterior"><ChevronLeft/></button>
+<button class="proxima" aria-label="Próxima foto"><ChevronRight/></button>
+<span class="contador" aria-live="polite">1 / {v.fotos.length}</span></div>
+<div class="mini">{v.fotos.map(({src,alt},i)=><button aria-label={'Ver foto '+(i+1)} aria-pressed={i===0?'true':'false'}><img src={src} alt={alt}/></button>)}</div>
+</div>:<div class="aguarda"><CarFront size={74} stroke-width={1.3}/>Fotos em breve</div>}
+<div class="infos">
+<div class="label">Brandino Motors</div><h1>{v.nome}</h1><p>{v.versao}</p>
+<div class="spec"><CalendarDays size={18}/>{v.ano}<i></i><Palette size={18}/>{v.cor}</div>
+<strong>{v.valor}</strong>
+<p class="texto">Confirme a disponibilidade com nossa equipe antes de agendar sua visita.</p>
+<a href={whats(interesse(v))} class="btn"><Whats /> Tenho interesse</a>
+<a href={mapa} class="link"><MapPin size={17}/> Ver localização da loja</a>
+</div></div>
+{v.opcionais.length>0&&<div class="equip"><h2>Opcionais do veículo</h2><ul>{v.opcionais.map(o=><li><Check size={17}/>{o}</li>)}</ul></div>}
+</section><Ampliar/></Base>
+<style>
+.trilho .ampliar{flex:0 0 100%;min-width:0;aspect-ratio:4/3;scroll-snap-align:center}
+.trilho .ampliar img{height:100%;scroll-snap-align:none}
+.galeria button,.contador{z-index:2}
+.contador{pointer-events:none}
+.album{min-width:0}.mini{display:flex;gap:7px;margin-top:10px}
+.mini button{width:14%;border:3px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer}
+.mini button[aria-pressed=true]{border-color:var(--ouro)}
+.mini img{width:100%;aspect-ratio:1.45;object-fit:contain;background:#151515}
+.aguarda{display:grid;align-content:center;justify-items:center;background:#f2f3f4;color:#62666b;aspect-ratio:4/3;border-radius:16px;font-weight:600;gap:12px}
+.infos strong{display:block;font-size:clamp(2rem,3vw,2.7rem);letter-spacing:-.05em;margin-top:20px;font-family:Montserrat,system-ui}
+.equip{margin-top:44px;border-top:1px solid var(--borda);padding-top:30px}
+.equip h2{font-size:1.6rem}.equip ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:24px}
+.equip li{display:flex;align-items:center;gap:10px}.equip li :global(svg){background:var(--ouro);padding:3px;border-radius:50%;width:21px;height:21px}
+</style>
 <script>
-  const lista = document.querySelector<HTMLElement>('.trilho')!
-  const total = lista.children.length
-  const indicador = document.querySelector('.contador')!
-  const atual = () => Math.round(lista.scrollLeft / lista.clientWidth)
-  const mostrar = (n: number) => lista.scrollTo({ left: ((n + total) % total) * lista.clientWidth })
-  document.querySelector('.anterior')!.addEventListener('click', () => mostrar(atual() - 1))
-  document.querySelector('.proxima')!.addEventListener('click', () => mostrar(atual() + 1))
-  lista.addEventListener('scroll', () => (indicador.textContent = atual() + 1 + ' / ' + total))
-  lista.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-    e.preventDefault()
-    mostrar(atual() + (e.key === 'ArrowLeft' ? -1 : 1))
-  })
+const track=document.querySelector<HTMLElement>('.trilho')
+if(track){
+ const rail=track,buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('.mini button'))
+ const index=()=>Math.round(rail.scrollLeft/rail.clientWidth)
+ const go=(i:number)=>rail.scrollTo({left:((i+buttons.length)%buttons.length)*rail.clientWidth,behavior:'smooth'})
+ buttons.forEach((b,i)=>b.onclick=()=>go(i))
+ document.querySelector('.anterior')!.addEventListener('click',()=>go(index()-1))
+ document.querySelector('.proxima')!.addEventListener('click',()=>go(index()+1))
+ rail.onscroll=()=>{const i=index();document.querySelector('.contador')!.textContent=(i+1)+' / '+buttons.length;buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))}
+ rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index()+(e.key==='ArrowLeft'?-1:1))}}
+}
 </script>
