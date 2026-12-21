@@ -1,75 +1,13 @@
-import type { ImageMetadata } from 'astro'
-const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true })
-
-function galeria(id: string, descricoes: string[]) {
-  return descricoes.map((alt, i) => {
-    const arquivo = '../assets/' + id + '-' + (i + 1) + '.jpg'
-    if (!fotos[arquivo]) throw new Error('Foto ausente em ' + arquivo)
-    return { src: fotos[arquivo].default, alt }
-  })
-}
-
-// Seleção editorial. Confirmar disponibilidade no atendimento.
-export const veiculos = [
-  {
-    id: 'gol',
-    nome: 'Volkswagen Gol',
-    versao: 'Seleção 1.6 Flex',
-    ano: '2014',
-    tipo: 'Hatch',
-    fotos: galeria('gol', [
-      'Dianteira e lateral do Gol amarelo',
-      'Vista traseira',
-      'Painel e volante',
-      'Bancos dianteiros',
-      'Banco traseiro',
-    ]),
-  },
-  {
-    id: 'ecosport',
-    nome: 'Ford EcoSport',
-    versao: 'XLS 1.6 Flex',
-    ano: '2006/2007',
-    tipo: 'SUV',
-    fotos: galeria('ecosport', [
-      'Dianteira e lateral da EcoSport prata',
-      'Porta traseira e estepe',
-      'Painel e console',
-      'Bancos traseiros',
-    ]),
-  },
-  {
-    id: 'hb20s',
-    nome: 'Hyundai HB20S',
-    versao: 'Comfort 1.0 Flex',
-    ano: '2014',
-    tipo: 'Sedã',
-    fotos: galeria('hb20s', [
-      'Dianteira e lateral do HB20S prata',
-      'Lateral e porta-malas',
-      'Interior e painel',
-    ]),
-  },
-  {
-    id: 'spacefox',
-    nome: 'Volkswagen SpaceFox',
-    versao: 'Sportline GII 1.6',
-    ano: '2012',
-    tipo: 'Perua',
-    fotos: galeria('spacefox', [
-      'Dianteira e lateral da SpaceFox branca',
-      'Traseira',
-      'Painel e bancos dianteiros',
-      'Espaço traseiro',
-    ]),
-  },
-]
-export type Veiculo = (typeof veiculos)[number]
-export const interesse = (v: Veiculo) =>
-  'Olá, Brandino Motors! Vi o ' +
-  v.nome +
-  ' ' +
-  v.versao +
-  ' (' +
-  v.ano +
-  ') no site. Ainda está disponível? Qual é o valor?'
+import dados from './estoque.json'
+const ranking=[66,11,10,74,72,61]
+const links:Record<number,string>={66:'corolla',11:'renegade',10:'gol',9:'ecosport',23:'spacefox'}
+const order=(id:number,comFoto:boolean)=>ranking.includes(id)?ranking.indexOf(id):comFoto?10:20
+export const veiculos=dados.filter(r=>r.fotos?.length).map(r=>{
+ const [marca,modelo,...resto]=r.nome.split(/\s+/)
+ const nome=marca+' '+modelo
+ const id=links[r.id]||marca.toLowerCase()+'-'+modelo.toLowerCase()+'-'+r.id
+ const fotos=(r.fotos||[]).map((arquivo,i)=>({src:'/catalogo/'+arquivo.replace(/\.[^.]+$/,'.webp'),alt:r.nome+' • Foto '+(i+1)}))
+ return {...r,id,nome,versao:resto.join(' '),fotos,capa:'/catalogo/'+r.id+'/capa.webp',cor:r.cor.charAt(0).toUpperCase()+r.cor.slice(1),rank:order(r.id,!!fotos.length),valor:Number(r.preco).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+}).sort((a,b)=>a.rank-b.rank)
+export type Veiculo=typeof veiculos[number]
+export const interesse=(v:Veiculo)=>'Olá, Brandino Motors! Vi o '+v.nome+' '+v.versao+' '+v.ano+' por '+v.valor+' no site. Ainda está disponível?'
