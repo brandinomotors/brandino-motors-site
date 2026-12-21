@@ -1,0 +1,31 @@
+---
+import { X } from '@lucide/astro'
+---
+<dialog id="ampliacao" aria-label="Foto ampliada">
+  <form method="dialog"><button autofocus aria-label="Fechar foto"><X/></button></form>
+  <img alt="" />
+</dialog>
+<style>
+:global(a.ampliar){display:block;position:relative;overflow:hidden;isolation:isolate;cursor:zoom-in;background:#171819}
+:global(a.ampliar)::before{content:'';position:absolute;inset:-24px;background:var(--fundo) center/cover;filter:blur(18px) brightness(.65);z-index:-1}
+:global(a.ampliar:focus-visible){outline:3px solid var(--ouro);outline-offset:-4px}
+dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:#090a0bf5}
+dialog img{display:block;width:100vw;height:100dvh;object-fit:contain;cursor:zoom-out}
+dialog button{cursor:pointer;position:absolute;top:14px;right:14px;color:white;background:#141414d9;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+:global(html:has(#ampliacao[open])){overflow:hidden}
+</style>
+<script>
+const modal=document.querySelector<HTMLDialogElement>('#ampliacao')!
+const foto=modal.querySelector('img')!
+document.querySelectorAll<HTMLAnchorElement>('a.ampliar').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    foto.src=link.href
+    foto.alt=link.querySelector('img')?.alt||'Foto do veiculo'
+    modal.showModal()
+  })
+})
+foto.onclick=()=>modal.close()
+</script>

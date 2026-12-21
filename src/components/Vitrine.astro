@@ -1,42 +1,60 @@
 ---
-import { Image } from 'astro:assets'
-import { ArrowUpRight, Images, CalendarDays, CarFront } from '@lucide/astro'
-import { veiculos } from '../data/veiculos'
-const { inicio = false } = Astro.props
+import { ArrowUpRight, Images, CalendarDays, Palette, CarFront, Search } from '@lucide/astro'
+import Ampliar from './Ampliar.astro'
+import {veiculos} from '../data/veiculos'
+const {inicio=false}=Astro.props
+const opcoes=[...new Set(veiculos.flatMap(v=>v.opcionais))].sort((a,b)=>a.localeCompare(b,'pt-BR'))
 ---
-
-<div class:list={['vitrine', { completa: !inicio }]}>
-  {veiculos.slice(0, inicio ? 3 : undefined).map((v) => (
-    <a class="carro" href={'/veiculos/' + v.id + '/'}>
-      <div class="foto">
-        <Image
-          src={v.fotos[0].src}
-          widths={[420, 640, 840]}
-          sizes="(min-width: 1000px) 390px, (min-width: 680px) 45vw, 91vw"
-          alt={v.fotos[0].alt}
-          format="webp"
-          quality={82}
-          loading={inicio ? 'lazy' : 'eager'}
-        />
-        <span>
-          <Images size={15} />
-          {v.fotos.length} fotos
-        </span>
-      </div>
-      <div class="ficha">
-        <div class="flex justify-between gap-2">
-          {inicio ? <h3>{v.nome}</h3> : <h2 class="modelo">{v.nome}</h2>}
-          <ArrowUpRight size={22} />
-        </div>
-        <p>{v.versao}</p>
-        <div class="spec">
-          <CalendarDays size={16} />
-          {v.ano}
-          <i></i>
-          <CarFront size={18} />
-          {v.tipo}
-        </div>
-      </div>
-    </a>
-  ))}
+{!inicio&&<form id="filtros" role="search">
+ <label><Search size={19}/><input type="search" placeholder="Buscar marca ou modelo" aria-label="Marca ou modelo"/></label>
+ <select aria-label="Faixa de preço" id="faixa"><option value="">Todos os preços</option><option value="0">Até R$ 30 mil</option><option value="1">R$ 30 a 50 mil</option><option value="2">R$ 50 a 80 mil</option><option value="3">Acima de R$ 80 mil</option></select>
+ <select aria-label="Equipamento" id="equip"><option value="">Todos os opcionais</option>{opcoes.map(o=><option>{o}</option>)}</select>
+ <select aria-label="Ordenar veículos" id="ordem"><option value="rank">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="ano">Mais novos</option></select>
+ <div><output aria-live="polite">{veiculos.length} veículos</output><button type="reset">Limpar filtros</button></div>
+</form>}
+<div class:list={['vitrine',{completa:!inicio}]}>
+ {veiculos.slice(0,inicio?3:undefined).map((v,i)=><article class="carro" data-valor={v.preco} data-ano={v.ano.slice(-4)} data-op={JSON.stringify(v.opcionais)} data-rank={i} data-nome={v.nome+' '+v.versao+' '+v.cor+' '+v.ano}>
+ <a class="foto ampliar" href={v.fotos[0].src} aria-label={'Ampliar foto de '+v.nome} style={{'--fundo':'url('+v.capa+')'}}>{v.fotos.length?<><img src={v.capa} alt={v.nome} loading={i<3&&!inicio?'eager':'lazy'}/><span><Images size={15}/>{v.fotos.length} fotos</span></>:<div class="breve"><CarFront size={52} stroke-width={1.25}/>Fotos em breve</div>}</a>
+ <a class="ficha" href={'/veiculos/'+v.id+'/'}><div class="flex justify-between gap-2">{inicio?<h3>{v.nome}</h3>:<h2 class="modelo">{v.nome}</h2>}<ArrowUpRight size={22}/></div>
+ <p>{v.versao||v.ano}</p><strong>{v.valor}</strong>
+ <div class="spec"><CalendarDays size={16}/>{v.ano}<i></i><Palette size={17}/>{v.cor}</div></a></article>)}
 </div>
+{!inicio&&<p id="nenhum" hidden>Nenhum veículo encontrado. Experimente outra faixa de preço ou remova um filtro.</p>}
+<Ampliar/>
+<style>
+.ficha{display:block}
+.carro .foto{aspect-ratio:1.39}
+.carro:hover .foto img{transform:none}
+.carro .foto img{height:100%;object-fit:contain}
+.foto span{z-index:1}
+#filtros{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:12px;margin:30px 0 22px}
+#filtros label,#filtros select{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--borda);border-radius:10px;padding:0 14px;height:50px;font-size:.92rem;background:white}
+label:focus-within{outline:2px solid var(--ouro)}input{min-width:0;width:100%;outline:none}#filtros div{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:650;font-size:.9rem;margin-top:8px}button{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.carro[hidden]{display:none}.ficha strong{display:block;margin-top:14px;font-size:1.52rem;letter-spacing:-.045em}.breve{aspect-ratio:1.39;background:#eef0f1;display:grid;justify-items:center;align-content:center;gap:12px;font-weight:600;color:#606569}
+@media(max-width:950px){#filtros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#filtros label,#filtros #equip{grid-column:1/-1}#filtros select{padding:0 8px;font-size:.86rem}}
+</style>
+<script>
+const form=document.querySelector<HTMLFormElement>('#filtros')
+if(form){
+ const grid=document.querySelector<HTMLElement>('.completa')!
+ const cards=Array.from(grid.querySelectorAll<HTMLElement>('.carro'))
+ const val=(s:string)=>form.querySelector<HTMLInputElement>(s)!.value
+ const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ function update(){
+  const q=norm(val('input')).trim().split(/\s+/),op=val('#equip'),range=val('#faixa'),order=val('#ordem')
+  let count=0
+  for(const a of cards){
+   const d=a.dataset,p=Number(d.valor),tier=p<=30000?0:p<=50000?1:p<=80000?2:3
+   a.hidden=!q.every(w=>norm(d.nome!).includes(w))||(!!op&&!JSON.parse(d.op!).includes(op))||(range!==''&&tier!==Number(range))
+   if(!a.hidden)count++
+  }
+  const score=(a:HTMLElement)=>Number(order==='ano'?-Number(a.dataset.ano):order==='menor'?a.dataset.valor:order==='maior'?-Number(a.dataset.valor):a.dataset.rank)
+  grid.append(...cards.sort((a,b)=>score(a)-score(b)||Number(a.dataset.rank)-Number(b.dataset.rank)))
+  form!.querySelector('output')!.textContent=count+(count===1?' veículo':' veículos')
+  document.getElementById('nenhum')!.hidden=!!count
+ }
+ form.oninput=update; form.onreset=()=>setTimeout(update);form.onsubmit=e=>e.preventDefault()
+ update()
+}
+</script>
